@@ -34,7 +34,7 @@ const Navbar: React.FC<NavbarProps> = ({ isAdmin, businessInfo, onLogout, onNavi
                 </svg>
               </div>
               <div className="flex flex-col text-left">
-                <span className="font-serif text-2xl font-black tracking-tight text-maroon leading-none uppercase">
+                <span className="font-serif text-2xl font-black tracking-tight text-maroon leading-none uppercase truncate max-w-[200px] sm:max-w-none">
                   {businessInfo.name}
                 </span>
                 <span className="text-[10px] text-gold-dark font-black uppercase tracking-[0.2em] mt-1.5">Premium Wholesale Dealers</span>
@@ -81,27 +81,36 @@ const Navbar: React.FC<NavbarProps> = ({ isAdmin, businessInfo, onLogout, onNavi
         </div>
       </div>
 
-      {isOpen && (
-        <div className="lg:hidden bg-ivory border-t border-gold/20 py-8 px-6 space-y-6 animate-fade-in shadow-2xl">
-          {navLinks.map(link => (
+      <div className={`lg:hidden fixed inset-0 z-40 bg-ivory/95 backdrop-blur-xl transition-all duration-500 ease-in-out ${isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
+        <div className="flex flex-col items-center justify-center h-full space-y-8 p-6">
+          {navLinks.map((link, idx) => (
             <button 
               key={link.view}
               onClick={() => { onNavigate(link.view); setIsOpen(false); }} 
-              className="block w-full text-center py-4 text-maroon font-black text-lg hover:bg-gold/10 rounded-2xl transition-colors"
+              className={`text-3xl font-serif font-bold text-maroon hover:text-gold transition-colors transform ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'} duration-700 delay-${idx * 100}`}
             >
               {link.label}
             </button>
           ))}
-          <div className="pt-6 border-t border-gold/10">
-            <button 
-              onClick={() => { onNavigate('login'); setIsOpen(false); }}
-              className="w-full bg-maroon text-gold py-5 rounded-2xl font-bold shadow-xl text-lg"
-            >
-              Owner Login
-            </button>
+          <div className={`pt-8 border-t border-gold/20 w-full max-w-xs ${isOpen ? 'opacity-100 delay-500' : 'opacity-0'} transition-opacity duration-700`}>
+            {isAdmin ? (
+               <button 
+                onClick={() => { onNavigate('admin'); setIsOpen(false); }}
+                className="w-full bg-maroon text-gold py-4 rounded-full font-bold shadow-xl text-lg hover:scale-105 transition-transform"
+              >
+                Admin Dashboard
+              </button>
+            ) : (
+              <button 
+                onClick={() => { onNavigate('login'); setIsOpen(false); }}
+                className="w-full bg-gold text-maroon py-4 rounded-full font-bold shadow-xl text-lg hover:scale-105 transition-transform"
+              >
+                Partner Login
+              </button>
+            )}
           </div>
         </div>
-      )}
+      </div>
     </nav>
   );
 };

@@ -52,8 +52,8 @@ const Footer: React.FC<FooterProps> = ({ businessInfo }) => {
     <footer className="bg-maroon-dark text-ivory border-t border-gold/20 overflow-hidden relative">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/gold-scale.png')] opacity-5 pointer-events-none"></div>
       
-      <div className="max-w-7xl mx-auto px-6 py-20 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
+      <div className="max-w-7xl mx-auto px-6 py-10 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Column */}
           <div className="space-y-8">
             <div className="flex flex-col">
@@ -159,9 +159,9 @@ const Footer: React.FC<FooterProps> = ({ businessInfo }) => {
         </div>
 
         {/* Legal & Copyright */}
-        <div className="mt-20 pt-10 border-t border-gold/10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-12 pt-6 border-t border-gold/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-ivory/40 text-center md:text-left">
-            © {new Date().getFullYear()} {businessInfo.name}. Artisanal Wholesale Excellence.
+            © {new Date().getFullYear()} {businessInfo.name}. Artisanal Wholesale Excellence. <span className="hidden md:inline">|</span> Developed by Awesh
           </p>
           <div className="flex gap-8">
             <a href="#" className="text-[10px] font-black uppercase tracking-[0.2em] text-ivory/40 hover:text-gold transition-colors">Privacy Charter</a>

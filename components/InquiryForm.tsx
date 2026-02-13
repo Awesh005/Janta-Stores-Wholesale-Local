@@ -45,7 +45,7 @@ const InquiryForm: React.FC<InquiryFormProps> = ({ productName, onSuccess }) => 
         <input
           required
           type="text"
-          className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all"
+          className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all text-base"
           placeholder="Enter full name"
           value={formData.name}
           onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -57,7 +57,7 @@ const InquiryForm: React.FC<InquiryFormProps> = ({ productName, onSuccess }) => 
           <input
             required
             type="tel"
-            className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all"
+            className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all text-base"
             placeholder="+91"
             value={formData.phone}
             onChange={(e) => setFormData({...formData, phone: e.target.value})}
@@ -67,7 +67,7 @@ const InquiryForm: React.FC<InquiryFormProps> = ({ productName, onSuccess }) => 
           <label className="block text-[10px] font-black text-maroon uppercase tracking-widest mb-2 ml-2">Official Email Address</label>
           <input
             type="email"
-            className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all"
+            className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all text-base"
             placeholder="example@store.com"
             value={formData.email}
             onChange={(e) => setFormData({...formData, email: e.target.value})}
@@ -79,7 +79,7 @@ const InquiryForm: React.FC<InquiryFormProps> = ({ productName, onSuccess }) => 
         <textarea
           required
           rows={5}
-          className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all resize-none"
+          className="w-full px-6 py-4 bg-ivory border border-gold/20 rounded-2xl focus:ring-4 focus:ring-gold/20 focus:border-gold outline-none font-bold text-maroon transition-all resize-none text-base"
           placeholder="Describe your requirements in detail..."
           value={formData.message}
           onChange={(e) => setFormData({...formData, message: e.target.value})}

@@ -7,26 +7,30 @@ export interface AuthResponse {
   token: string;
 }
 
+import { API_BASE_URL } from '../constants';
+
 export const authService = {
   async login(email: string, password: string): Promise<AuthResponse> {
-    // Simulation for Environment
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        if (password === 'admin123') {
-          const mockUser = {
-            _id: '1',
-            name: 'Store Owner',
-            email: 'admin@jantastores.com',
-            role: 'admin',
-            token: 'mock_jwt_token_12345'
-          };
-          localStorage.setItem('user', JSON.stringify(mockUser));
-          resolve(mockUser);
-        } else {
-          reject(new Error('Invalid credentials'));
-        }
-      }, 1000);
-    });
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Login failed');
+      }
+
+      const user = data.data;
+      localStorage.setItem('user', JSON.stringify(user));
+      return user;
+    } catch (error: any) {
+      throw new Error(error.message);
+    }
   },
 
   async logout() {
@@ -37,11 +41,11 @@ export const authService = {
       //   method: 'POST', 
       //   headers: { 'Authorization': `Bearer ${user.token}` } 
       // });
-      
+
       // Demo log simulation
       const logs = JSON.parse(localStorage.getItem('activity_logs') || '[]');
       localStorage.setItem('activity_logs', JSON.stringify([
-        { 
+        {
           id: Math.random().toString(36).substr(2, 9),
           action: 'LOGOUT',
           details: 'Admin logged out of the dashboard',

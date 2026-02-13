@@ -39,6 +39,13 @@ export interface InspirationItem {
   category: 'Mehendi' | 'Haldi' | 'Outdoor' | 'Evening';
 }
 
+export interface HeroSlide {
+  _id: string; // MongoDB ID
+  image: string;
+  title: string;
+  subtitle: string;
+}
+
 export interface AnalyticsData {
   name: string;
   value: number;

@@ -13,25 +13,25 @@ const ProductListing: React.FC = () => {
   const categories = ['All', ...Object.values(Category)];
 
   return (
-    <div className="bg-ivory min-h-screen py-24">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="mb-20 text-center">
-          <span className="text-gold font-black uppercase tracking-[0.5em] text-[10px] block mb-6">Exquisite Selection</span>
-          <h1 className="text-5xl md:text-7xl font-serif font-bold text-maroon mb-6 tracking-tight">Wholesale Catalog</h1>
-          <div className="w-24 h-1 bg-gold mx-auto mb-8"></div>
-          <p className="text-slate-600 text-xl max-w-3xl mx-auto leading-relaxed italic">
+    <div className="bg-ivory min-h-screen py-10 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        <div className="mb-12 md:mb-20 text-center animate-fade-in-up">
+          <span className="text-gold font-black uppercase tracking-[0.5em] text-[10px] block mb-4 md:mb-6">Exquisite Selection</span>
+          <h1 className="text-4xl md:text-7xl font-serif font-bold text-maroon mb-4 md:mb-6 tracking-tight">Wholesale Catalog</h1>
+          <div className="w-24 h-1 bg-gold mx-auto mb-6 md:mb-8"></div>
+          <p className="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed italic">
             "Serving Dhanbad's grandest visions since 1995 with premium fabrics, furniture, and decorative arts."
           </p>
         </div>
 
         {/* Filters */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 mb-20 bg-white/50 p-10 rounded-[3rem] border border-gold/10 backdrop-blur-sm shadow-xl">
-          <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 md:gap-10 mb-12 md:mb-20 bg-white/50 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] border border-gold/10 backdrop-blur-sm shadow-xl animate-fade-in-up delay-100">
+          <div className="flex flex-wrap gap-2 md:gap-3">
             {categories.map(cat => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-8 py-3.5 rounded-full text-xs font-black uppercase tracking-widest transition-all duration-500 ${
+                className={`px-5 md:px-8 py-2.5 md:py-3.5 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest transition-all duration-500 ${
                   activeCategory === cat 
                     ? 'bg-maroon text-gold shadow-2xl -translate-y-1' 
                     : 'bg-white text-maroon/60 border border-gold/20 hover:border-gold hover:text-maroon'
@@ -45,11 +45,11 @@ const ProductListing: React.FC = () => {
             <input 
               type="text" 
               placeholder="Search catalog collections..." 
-              className="w-full pl-16 pr-8 py-5 rounded-full bg-white border border-gold/20 focus:ring-4 focus:ring-gold/10 focus:border-gold outline-none transition-all shadow-inner font-bold text-maroon"
+              className="w-full pl-14 md:pl-16 pr-6 md:pr-8 py-4 md:py-5 rounded-full bg-white border border-gold/20 focus:ring-4 focus:ring-gold/10 focus:border-gold outline-none transition-all shadow-inner font-bold text-maroon text-sm md:text-base"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <svg className="w-6 h-6 absolute left-6 top-1/2 -translate-y-1/2 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 md:w-6 md:h-6 absolute left-5 md:left-6 top-1/2 -translate-y-1/2 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>

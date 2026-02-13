@@ -1,36 +1,46 @@
 
-import React, { useState } from 'react';
-import { INSPIRATION_GALLERY } from '../constants';
+import React, { useState, useEffect } from 'react';
+import { apiService } from '../services/apiService';
 import { InspirationItem } from '../types';
+
 
 const Gallery: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('All');
   const [selectedImage, setSelectedImage] = useState<InspirationItem | null>(null);
+  const [galleryItems, setGalleryItems] = useState<InspirationItem[]>([]);
+
+  useEffect(() => {
+    const fetchGallery = async () => {
+      const data = await apiService.getGallery();
+      setGalleryItems(data);
+    };
+    fetchGallery();
+  }, []);
 
   const filters = ['All', 'Mehendi', 'Haldi', 'Outdoor', 'Evening'];
   const filteredImages = activeFilter === 'All' 
-    ? INSPIRATION_GALLERY 
-    : INSPIRATION_GALLERY.filter(img => img.category === activeFilter);
+    ? galleryItems 
+    : galleryItems.filter(img => img.category === activeFilter);
 
   return (
-    <div className="bg-ivory min-h-screen py-32 px-6">
+    <div className="bg-ivory min-h-screen py-16 md:py-32 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-20">
-          <span className="text-gold font-black uppercase tracking-[0.5em] text-[10px] block mb-6">Visual Inspiration</span>
-          <h1 className="text-5xl md:text-8xl font-serif font-bold text-maroon mb-10">Event Themes</h1>
-          <div className="w-24 h-1 bg-gold mx-auto mb-8"></div>
-          <p className="text-slate-600 text-xl max-w-3xl mx-auto leading-relaxed italic">
+        <div className="text-center mb-12 md:mb-20 animate-fade-in-up">
+          <span className="text-gold font-black uppercase tracking-[0.3em] md:tracking-[0.5em] text-[10px] block mb-4 md:mb-6">Visual Inspiration</span>
+          <h1 className="text-4xl md:text-8xl font-serif font-bold text-maroon mb-6 md:mb-10">Event Themes</h1>
+          <div className="w-24 h-1 bg-gold mx-auto mb-6 md:mb-8"></div>
+          <p className="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed italic">
             "Capturing the majestic transformation of venues using our premium wholesale supplies."
           </p>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-4 mb-20">
+        <div className="flex flex-wrap justify-center gap-3 md:gap-4 mb-12 md:mb-20 animate-fade-in-up delay-100">
           {filters.map(filter => (
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              className={`px-10 py-3 rounded-full text-xs font-black uppercase tracking-widest transition-all ${
+              className={`px-6 md:px-10 py-2.5 md:py-3 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest transition-all ${
                 activeFilter === filter 
                   ? 'bg-maroon text-gold shadow-2xl' 
                   : 'bg-white text-maroon/60 border border-gold/10 hover:border-gold hover:text-maroon'
@@ -82,14 +92,14 @@ const Gallery: React.FC = () => {
       {/* Lightbox */}
       {selectedImage && (
         <div 
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-maroon/95 backdrop-blur-xl p-6 animate-fade-in"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-maroon/95 backdrop-blur-xl p-4 md:p-6 animate-fade-in"
           onClick={() => setSelectedImage(null)}
         >
           <button 
-            className="absolute top-10 right-10 text-white hover:text-gold transition-colors p-4"
+            className="absolute top-4 right-4 md:top-10 md:right-10 text-white hover:text-gold transition-colors p-2 md:p-4 z-50 bg-maroon/50 rounded-full"
             onClick={() => setSelectedImage(null)}
           >
-            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            <svg className="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
           
           <div className="max-w-5xl w-full max-h-full flex flex-col items-center" onClick={e => e.stopPropagation()}>

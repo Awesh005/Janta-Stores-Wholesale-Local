@@ -1,8 +1,7 @@
 
 import { Inquiry, Product } from '../types';
 import { authService } from './authService';
-
-const API_BASE_URL = 'http://localhost:5000/api';
+import { BUSINESS_INFO, INITIAL_PRODUCTS, API_BASE_URL } from "../constants";
 
 const getHeaders = () => {
   const user = authService.getCurrentUser();
@@ -24,7 +23,7 @@ export const apiService = {
     } catch (error) {
       console.warn('Backend unreachable, using local constants for business info');
     }
-    
+
     // Fallback to constants if API fails or is not reachable
     const { BUSINESS_INFO } = await import('../constants');
     return BUSINESS_INFO;
@@ -66,14 +65,14 @@ export const apiService = {
     } catch (error) {
       console.warn('Backend offline, saving inquiry to local storage');
     }
-    
+
     // Offline storage fallback
     const localInquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
-    const newInq = { 
-      ...data, 
+    const newInq = {
+      ...data,
       id: Math.random().toString(36).substr(2, 9),
       createdAt: new Date().toISOString(),
-      status: 'new' 
+      status: 'new'
     };
     localStorage.setItem('inquiries', JSON.stringify([newInq, ...localInquiries]));
     return { success: true, data: newInq, offline: true };
@@ -129,7 +128,7 @@ export const apiService = {
       const params = new URLSearchParams();
       if (category && category !== 'All') params.append('category', category);
       if (search) params.append('search', search);
-      
+
       const res = await fetch(`${API_BASE_URL}/products?${params.toString()}`);
       if (res.ok) {
         const data = await res.json();
@@ -141,6 +140,8 @@ export const apiService = {
 
     // Fallback to constants
     const { INITIAL_PRODUCTS } = await import('../constants');
+    const constants = await import("../constants");
+
     let filtered = [...INITIAL_PRODUCTS];
     if (category && category !== 'All') {
       filtered = filtered.filter(p => p.category === category);
@@ -190,5 +191,82 @@ export const apiService = {
       return JSON.parse(localStorage.getItem('activity_logs') || '[]');
     }
     return [];
+  },
+
+  // Gallery
+  async getGallery() {
+    try {
+      const res = await fetch(`${API_BASE_URL}/gallery`);
+      if (res.ok) {
+        const data = await res.json();
+        return data.data;
+      }
+    } catch (error) {
+      console.warn('Backend offline, using local gallery');
+    }
+    const { INSPIRATION_GALLERY } = await import('../constants');
+    return INSPIRATION_GALLERY;
+  },
+
+  async addGalleryItem(data: any) {
+    const res = await fetch(`${API_BASE_URL}/gallery`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || 'Failed to add gallery item');
+    }
+    return await res.json();
+  },
+
+  async deleteGalleryItem(id: string) {
+    const res = await fetch(`${API_BASE_URL}/gallery/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    return await res.json();
+  },
+
+  // Hero Slides
+  async getHeroSlides() {
+    try {
+      const res = await fetch(`${API_BASE_URL}/hero`);
+      if (res.ok) {
+        const data = await res.json();
+        return data.data;
+      }
+    } catch (error) {
+      console.warn('Backend offline, using local hero slides');
+    }
+    return []; // Return empty or default constant if needed
+  },
+
+  async addHeroSlide(data: any) {
+    const res = await fetch(`${API_BASE_URL}/hero`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    return await res.json();
+  },
+
+  async updateHeroSlide(id: string, data: any) {
+    const res = await fetch(`${API_BASE_URL}/hero/${id}`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    return await res.json();
+  },
+
+  async deleteHeroSlide(id: string) {
+    const res = await fetch(`${API_BASE_URL}/hero/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    return await res.json();
   }
 };
+

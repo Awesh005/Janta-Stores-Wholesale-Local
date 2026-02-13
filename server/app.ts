@@ -5,6 +5,8 @@ import inquiryRoutes from './routes/inquiryRoutes';
 import productRoutes from './routes/productRoutes';
 import authRoutes from './routes/authRoutes';
 import activityRoutes from './routes/activityRoutes';
+import galleryRoutes from './routes/galleryRoutes';
+import heroRoutes from './routes/heroRoutes';
 import { apiLimiter } from './middleware/rateLimitMiddleware';
 import { errorHandler, notFound } from './middleware/errorMiddleware';
 
@@ -20,8 +22,8 @@ app.use((req, res, next) => {
 });
 
 // 2. Body Parsers - Cast to any to avoid PathParams overload mismatch errors
-app.use(express.json({ limit: '2mb' }) as any);
-app.use(express.urlencoded({ extended: true, limit: '2mb' }) as any);
+app.use(express.json({ limit: '50mb' }) as any);
+app.use(express.urlencoded({ extended: true, limit: '50mb' }) as any);
 
 // 3. CORS Configuration for Localhost
 app.use(cors({
@@ -38,6 +40,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/inquiries', inquiryRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/activity', activityRoutes);
+app.use('/api/gallery', galleryRoutes);
+app.use('/api/hero', heroRoutes);
 
 // Health Check
 app.get('/api/health', (req, res) => {

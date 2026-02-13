@@ -4,15 +4,15 @@ import React from 'react';
 const AboutUs: React.FC<{ businessInfo: any }> = ({ businessInfo }) => {
   return (
     <div className="bg-ivory min-h-screen">
-      <section className="bg-maroon py-32 px-6 text-center relative overflow-hidden">
+      <section className="bg-maroon py-20 px-6 text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <img src="https://www.transparenttextures.com/patterns/handmade-paper.png" className="w-full h-full object-cover" alt="" />
         </div>
         <div className="max-w-4xl mx-auto relative z-10">
-          <span className="text-gold font-black uppercase tracking-[0.5em] text-[10px] block mb-8">Established in 1995</span>
-          <h1 className="text-5xl md:text-8xl font-serif font-bold text-white mb-8 leading-tight">A Legacy of Trust</h1>
-          <div className="w-24 h-1 bg-gold mx-auto mb-8"></div>
-          <p className="text-ivory/70 text-xl md:text-2xl font-light italic">"Excellence in wholesale event materials for over three decades."</p>
+          <span className="text-gold font-black uppercase tracking-[0.5em] text-[10px] block mb-4">Established in 1995</span>
+          <h1 className="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">A Legacy of Trust</h1>
+          <div className="w-24 h-1 bg-gold mx-auto mb-6"></div>
+          <p className="text-ivory/70 text-lg md:text-xl font-light italic">"Excellence in wholesale event materials for over three decades."</p>
         </div>
       </section>
 
@@ -48,13 +48,31 @@ const AboutUs: React.FC<{ businessInfo: any }> = ({ businessInfo }) => {
         </div>
       </section>
 
-      <section className="py-32 px-6 bg-white shadow-inner relative overflow-hidden">
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <h2 className="text-4xl font-serif font-bold text-maroon mb-10">Visit Our Grand Showroom</h2>
-          <div className="bg-maroon p-16 md:p-24 rounded-[4rem] shadow-3xl inline-block w-full border-4 border-gold/30">
-            <p className="text-3xl md:text-4xl font-serif mb-8 text-white leading-tight">{businessInfo.address}</p>
-            <div className="h-0.5 w-24 bg-gold mx-auto mb-8"></div>
-            <p className="text-xl font-black uppercase tracking-[0.3em] text-gold opacity-90">{businessInfo.workingHours}</p>
+      <section className="py-20 px-6 bg-ivory relative">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <span className="text-gold font-black uppercase tracking-[0.4em] text-xs block mb-4 animate-fade-in-up">Location</span>
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-maroon mb-12 animate-fade-in-up delay-100">Visit Our Grand Showroom</h2>
+          
+          <div className="bg-white p-10 md:p-16 rounded-[3rem] shadow-xl border border-gold/10 relative overflow-hidden group hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 animate-fade-in-up delay-200">
+            <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-white via-gold to-white"></div>
+            
+            <div className="w-16 h-16 bg-maroon/5 rounded-full flex items-center justify-center mx-auto mb-8 text-maroon">
+               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </div>
+
+            <p className="text-2xl md:text-4xl font-serif text-slate-800 leading-tight mb-8">
+              {businessInfo.address}
+            </p>
+            
+            <div className="flex items-center justify-center gap-6 mb-8 opacity-50">
+              <div className="h-px w-16 bg-maroon/20"></div>
+              <div className="w-1.5 h-1.5 rounded-full bg-gold"></div>
+              <div className="h-px w-16 bg-maroon/20"></div>
+            </div>
+            
+            <p className="text-xs md:text-sm font-black uppercase tracking-[0.3em] text-maroon">
+              {businessInfo.workingHours}
+            </p>
           </div>
         </div>
       </section>
